@@ -1,0 +1,140 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    background: #f8f7fb;
+    color: #201936;
+    --accent: #5734ba;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 5vw, 4rem) 3rem;
+    max-width: 80rem;
+}
+
+.site-header {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #e4dff0;
+}
+
+.site-name {
+    font-weight: 750;
+    color: var(--accent);
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: clamp(1.75rem, 5vw, 5rem);
+    margin-top: clamp(2rem, 8vw, 7rem);
+    padding: clamp(1.5rem, 5vw, 4.5rem);
+    background: #fff;
+    border: 1px solid #e4dff0;
+    border-radius: 1.5rem;
+    box-shadow: 0 1rem 3rem #2019360a;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6.5vw, 5.75rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+}
+
+h1 span {
+    display: block;
+    color: var(--accent);
+}
+
+.hero p {
+    margin: 1.25rem 0 1.75rem;
+    max-width: 31ch;
+    color: #544b66;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.125rem;
+    border-radius: 0.65rem;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.contact-link:hover {
+    background: #422594;
+}
+
+.contact-link:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.hero-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 10rem;
+    aspect-ratio: 1;
+    border-radius: 1rem;
+    background: radial-gradient(circle at 25% 20%, #f0eaff, #d8c7ff);
+}
+
+.planet {
+    width: 44%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 23%, #e0c9ff, #8152dd 58%, #42218f);
+    box-shadow: 0 1rem 2.5rem #5734ba44;
+}
+
+.orbit {
+    position: absolute;
+    z-index: 1;
+    width: 75%;
+    aspect-ratio: 2.7;
+    border: 1px solid #5734ba99;
+    border-radius: 50%;
+    transform: rotate(-28deg);
+}
+
+.orbit::after {
+    position: absolute;
+    top: 43%;
+    right: -0.25rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    content: "";
+}
+
+@media (max-width: 42rem) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        aspect-ratio: 1.6;
+    }
+
+    .planet {
+        width: 27%;
+    }
+
+    .orbit {
+        width: 49%;
+    }
+}
